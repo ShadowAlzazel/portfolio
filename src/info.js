@@ -109,7 +109,7 @@ export const projects = [
     echelon: 'II',
     cats: ['games'],
     tags: ['Unity', 'C#', 'Firebase'],
-    desc: 'My most recent project, a character based game with a focus on a style UI and setting.',
+    desc: 'A character-based game built in Unity, with a focus on a stylized UI and setting.',
     link: 'https://github.com/ShadowAlzazel/Project-Magic-Missile',
   },
   {
