@@ -7,31 +7,35 @@
   let ctx;
   let raf;
 
-  const V = 'rgba(116,51,250,';
-  const F = 'rgba(250,31,153,';
+  // brand colors, read from the CSS variables so dark mode follows along
+  let V = 'rgba(143,29,209,';
+  let F = 'rgba(209,29,185,';
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    V = `rgba(${cs.getPropertyValue('--v').trim() || '143,29,209'},`;
+    F = `rgba(${cs.getPropertyValue('--f').trim() || '209,29,185'},`;
+  }
   const MARGIN = 24;
   const BRACKET = 36;
 
   function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    schedule();
+  }
+
+  // The frame is static: redraw only on resize or theme change.
+  function schedule() {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(drawFrame);
   }
 
   function drawFrame() {
-    raf = requestAnimationFrame(drawFrame);
     ctx.clearRect(0, 0, W, H);
-
-    // subtle grid
-    ctx.strokeStyle = V + '0.04)';
-    ctx.lineWidth = 0.5;
-    for (let i = 1; i < 22; i++) {
-      const y = i / 22 * H;
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
-    for (let i = 1; i < 40; i++) {
-      const x = i / 40 * W;
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-    }
 
     // diagonal corner guides
     ctx.strokeStyle = V + '0.055)';
@@ -126,23 +130,34 @@
     ctx.textAlign = 'left';
   }
 
+  let mo;
   onMount(() => {
     ctx = canvas.getContext('2d');
+    readColors();
     resize();
     window.addEventListener('resize', resize);
-    drawFrame();
+    mo = new MutationObserver(() => { readColors(); schedule(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    document.fonts?.ready.then(schedule);
   });
 
   onDestroy(() => {
     cancelAnimationFrame(raf);
+    mo?.disconnect();
     window.removeEventListener('resize', resize);
   });
 </script>
 
-<canvas bind:this={canvas} style="
-  position: fixed;
-  top: 0; left: 0;
-  width: 100vw; height: 100vh;
-  pointer-events: none;
-  z-index: 10;
-"></canvas>
+<canvas bind:this={canvas} aria-hidden="true"></canvas>
+
+<style>
+  canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 10;
+  }
+  @media (max-width: 900px) { canvas { display: none; } }
+</style>

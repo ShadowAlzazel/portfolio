@@ -4,7 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
+    <title>ShadowAlzazel's Portfolio</title>
+    <meta name="description" content="Alfredo Pasten Jr (ShadowAlzazel): computer science at CSULB, building AI agents, math visualizations, games and web platforms." />
+    <meta name="theme-color" content="#e7e6ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0812" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="ShadowAlzazel's Portfolio" />
+    <meta property="og:description" content="Alfredo Pasten Jr: AI agents, math visualizations, games and web platforms." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.shadowalzazel.dev/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      // apply the saved theme before first paint so there is no flash
+      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

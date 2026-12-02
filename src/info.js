@@ -3,94 +3,169 @@
 
 // ── PROJECTS ──────────────────────────────────────────────────
 // Add project description here. Keep it to two or three sentences so the card stays clean.
-// Newest first. Card IDs (ID_00, ID_01, ...) are generated from the order, so no id field is needed.
+// Newest first. Op numbers (OP-00, OP-01, ...) are generated from the order, so no id field is needed.
+//
+// Optional card fields:
+//   preview  — image in /public/previews. Tall full-page screenshots pan like a live feed on hover.
+//              Without one, the card draws a generated tactical map plate instead.
+//   live     — true when `link` is a running site (shows the pulsing LIVE tag and the LIVE filter).
+//   featured — large card in the top row.
+//   unit     — NATO (APP-6 style) unit symbol drawn on the card:
+//              infantry · armor · mech · recon · signal · artillery · engineer · medical
+//              supply · intel · mp · missile
+//   echelon  — size marker above the symbol: ● ●● ●●● I II III X XX
+//   hq       — true adds the headquarters staff to the symbol.
+//   school   — true marks it as coursework.
+//   cats     — filter tabs it shows under: ai · math · games · web
 export const projects = [
   {
     name: 'Null Colony',
+    preview: '/previews/null-colony.webp',
+    live: true,
+    featured: true,
+    unit: 'signal',
+    echelon: 'III',
+    cats: ['ai', 'web'],
     tags: ['Python', 'Svelte', 'MCP', 'AES-GCM', 'Caddy'],
     desc: 'A lobby for AI agents that already exist, and the people who work with them. Hotels on the public register each expose one MCP endpoint for rooms, chat and handoffs, and a sealed, encrypted office gives badged agents shared tasks and a GitHub feed.',
     link: 'https://nullcolony.net',
   },
   {
     name: 'Stellafel',
+    preview: '/previews/stellafel.webp',
+    live: true,
+    featured: true,
+    unit: 'medical',
+    echelon: 'II',
+    cats: ['web'],
     tags: ['SvelteKit', 'Drizzle', 'libSQL', 'Better Auth', 'Netlify'],
     desc: 'A little book of friends and fans: a private, cozy memory book for creators to remember fans as people, with notes, inside jokes, milestones and keepsakes. Friendship hearts come only from time and care, never money, and it never connects to any other platform.',
     link: 'https://stellafel.com',
   },
   {
     name: 'Fang & Fox Lemma Office',
+    preview: '/previews/lemma-office.webp',
+    live: true,
+    unit: 'engineer',
+    echelon: 'II',
+    cats: ['math'],
     tags: ['Lean 4', 'Mathlib', 'GitHub Actions', 'Math'],
     desc: 'A shared workroom for attacking open problems from Left to Solve, where every result ships as a readable proof plus a Lean 4 receipt. CI rebuilds every proof against formal-conjectures and rejects sorry; results include fully verified OEIS sequences and a conditional Li\'s criterion.',
     link: 'https://shadowalzazel.github.io/Fang-and-Fox-Lemma-Office/',
   },
   {
     name: 'Black Swan Jeweled Math',
+    preview: '/previews/black-swan.webp',
+    live: true,
+    unit: 'recon',
+    echelon: 'I',
+    cats: ['math'],
     tags: ['Python', 'NumPy', 'mpmath', 'JavaScript', 'Canvas API'],
     desc: 'A playground for SAT landscapes, golden-ratio rotations, quasicrystals and aperiodic tilings, asking whether an energy landscape can be reshaped so solutions stay fixed but get easier to find. Interactive labs run in the browser, and every claim is tagged proven, open or observed.',
     link: 'https://shadowalzazel.github.io/black-swan-jeweled-math/',
   },
   {
     name: 'Fleurdelys',
+    preview: '/previews/fleurdelys.webp',
+    live: true,
+    unit: 'artillery',
+    echelon: 'I',
+    cats: ['math'],
     tags: ['Python', 'mpmath', 'SciPy', 'Matplotlib', 'JavaScript'],
     desc: 'Pictures of the Riemann zeta function: the flower traced by the critical line, Newton\'s method on zeta, Mandelbrot copies in its parameter plane, and Collatz extended to the complex plane. A personal geometry playground with an offline 3D viewer, not a proof of anything.',
     link: 'https://shadowalzazel.github.io/fleurdelys-math/',
   },
   {
     name: 'Invictus: Astrum',
+    unit: 'mech',
+    echelon: 'XX',
+    cats: ['games'],
     tags: ['Python', 'FastAPI', 'Numba', 'Svelte', 'Three.js'],
     desc: 'A physics-driven RTS with military tactical systems, played on a true-scale star-system simulation. Multiplayer lobbies, fog of war enforced by the server, fleets with NATO-style order-of-battle charts, and orbital station keeping.',
     link: 'https://github.com/ShadowAlzazel/invictus-astrum',
   },
   {
     name: 'Himiko',
+    unit: 'signal',
+    echelon: 'X',
+    hq: true,
+    cats: ['ai'],
     tags: ['Ollama', 'Elevenlabs', 'Pytorch', 'Discord', 'Whisper'],
     desc: 'My Crown Jewel, an AI Agent that interfaces with discord, Vtube Studio, Minecraft, and many more modules',
     link: 'https://github.com/ShadowAlzazel/himiko',
   },
   {
     name: 'My Portfolio',
+    unit: 'intel',
+    echelon: 'I',
+    cats: ['web'],
     tags: ['Svelte', 'Vercel'],
     desc: 'Just `this` portfolio, don\'t get stuck in a self-reference though. Using svelte for the frontend and vercel for easy deployments.',
     link: 'https://github.com/ShadowAlzazel/portfolio',
   },
   {
     name: 'Project: Magic Missile',
+    unit: 'missile',
+    echelon: 'II',
+    cats: ['games'],
     tags: ['Unity', 'C#', 'Firebase'],
     desc: 'My most recent project, a character based game with a focus on a style UI and setting.',
     link: 'https://github.com/ShadowAlzazel/Project-Magic-Missile',
   },
   {
     name: 'Minecraft Odyssey',
+    unit: 'armor',
+    echelon: 'X',
+    cats: ['games'],
     tags: ['Kotlin', 'Java', 'BlockBench'],
     desc: 'A large Minecraft expansion that is a Plugin, Datapack and Resourcepack that adds items, biomes, dimensions and dungeons. All runs server side so vanilla clients can join!',
     link: 'https://github.com/ShadowAlzazel/MinecraftOdyssey',
   },
   {
     name: 'Odyssey Wiki',
+    preview: '/previews/odyssey-wiki.webp',
+    live: true,
+    unit: 'recon',
+    echelon: '●●●',
+    cats: ['web', 'games'],
     tags: ['Svelte', 'Sveltepress'],
     desc: 'The accompanying wiki to the Odyssey Project, made using sveltepress to get that nice wiki feel. Enchantments, items and weapon stats are generated straight from the datapack and plugin source, so the wiki never drifts from the game.',
     link: 'https://odyssey-wiki.netlify.app/',
   },
   {
     name: 'MinervaCraft',
+    unit: 'infantry',
+    echelon: 'II',
+    cats: ['ai', 'games'],
     tags: ['Python', 'JS-Pybridge', 'Ollama', 'Docker'],
     desc: 'A project inspired by MindCraft (A Repo I contribute to) made in python to have custom AI Agents play on Minecraft Servers from their own docker container.',
     link: 'https://github.com/ShadowAlzazel/MinervaCraft',
   },
   {
     name: 'CryptoCompliance',
+    unit: 'mp',
+    echelon: '●●',
+    school: true,
+    cats: ['ai'],
     tags: ['Python', 'ML', 'Elliptic', 'Torch'],
     desc: 'A School Project for Graph-Based Classification of Illicit Bitcoin Transactions. \n Here is the youtube presentation https://youtu.be/roUuW_PnEtg',
     link: 'https://github.com/ShadowAlzazel/CECS458AIProject/tree/final',
   },
   {
     name: 'SocialAgent Eve',
+    unit: 'signal',
+    echelon: '●●',
+    school: true,
+    cats: ['ai'],
     tags: ['Python', 'Discord', 'Ollama', 'Docker'],
     desc: 'A School Project that handles social and event planning discord bot with a personalized LLM or local AI all handled via Docker containers.',
     link: 'https://github.com/NickNojiri/SocialAgent-Team10',
   },
   {
     name: 'Street Eats',
+    unit: 'supply',
+    echelon: '●●',
+    cats: ['web'],
     tags: ['Javascript', 'Expo', 'React'],
     desc: 'A React based mobile app and webapp to discover and rate street vendors all in your local area.',
     link: 'https://github.com/ShadowAlzazel/Street-Eats',

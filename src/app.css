@@ -3,10 +3,33 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
+  /* brand hues (r, g, b) */
   --v: 143, 29, 209;
   --f: 209, 29, 185;
   --p: 209, 29, 95;
-  --bg: #e5e5ec;
+
+  --bg: #e7e6ee;
+
+  /* readable ink for body copy, tinted toward the brand violet */
+  --ink:   #2c1f3e;
+  --ink-2: #54456a;
+  --ink-3: #85779a;
+  --fuchsia-text: #a8188f;
+
+  --line:        rgba(var(--v), 0.16);
+  --line-strong: rgba(var(--v), 0.34);
+
+  /* glass */
+  --glass:        rgba(255, 255, 255, 0.50);
+  --glass-strong: rgba(255, 255, 255, 0.70);
+  --glass-hi:     inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  --blur:         blur(18px) saturate(170%);
+  --shadow:       0 1px 2px rgba(40, 10, 70, 0.06), 0 14px 34px -14px rgba(60, 20, 100, 0.24);
+  --shadow-lift:  0 2px 6px rgba(40, 10, 70, 0.08), 0 30px 60px -22px rgba(90, 20, 140, 0.42);
+
+  --aurora: 0.55;
+  --grain: 0.05;
+
   --violet:    rgba(var(--v), 1);
   --violet-60: rgba(var(--v), 0.60);
   --violet-30: rgba(var(--v), 0.30);
@@ -18,35 +41,96 @@
   --deep-pink-70: rgba(var(--p), 0.70);
   --deep-pink-40: rgba(var(--p), 0.40);
   --deep-pink-15: rgba(var(--p), 0.15);
-  --mono:    'Share Tech Mono', monospace;
-  --display: 'Rajdhani', sans-serif;
+
+  --mono:    'Share Tech Mono', ui-monospace, monospace;
+  --display: 'Rajdhani', system-ui, sans-serif;
+
+  --ease:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --sidebar-w: 264px;
+  --nav-h: 60px;
+
+  color-scheme: light;
 }
 
-/* dark mode — same hue palette, inverted surface */
+/* dark mode: same hues, lifted so they read on a near-black surface */
 html.dark {
-  --bg: #1a1823;
-  /* violet lightens slightly so it reads on dark bg */
-  --v: 143, 29, 209;
-  --f: 209, 29, 185;
-  --p: 209, 29, 95;
+  --v: 184, 124, 255;
+  --f: 238, 104, 218;
+  --p: 246, 92, 150;
+
+  --bg: #0a0812;
+
+  --ink:   #ece4f7;
+  --ink-2: #b9abcf;
+  --ink-3: #847799;
+  --fuchsia-text: #ef8be0;
+
+  --line:        rgba(var(--v), 0.16);
+  --line-strong: rgba(var(--v), 0.36);
+
+  --glass:        rgba(26, 19, 42, 0.50);
+  --glass-strong: rgba(22, 16, 36, 0.74);
+  --glass-hi:     inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --shadow:       0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --shadow-lift:  0 2px 6px rgba(0, 0, 0, 0.4), 0 34px 70px -26px rgba(120, 40, 210, 0.5);
+
+  --aurora: 0.42;
+  --grain: 0.07;
+
+  color-scheme: dark;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
 
 body {
   background: var(--bg);
-  color: var(--violet);
+  color: var(--ink);
   font-family: var(--mono);
-  cursor: none;
   overflow-x: hidden;
-  transition: background 0.3s, color 0.3s;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background 0.4s, color 0.4s;
 }
 
-::selection {
-  background: var(--violet);
-  color: var(--bg);
-}
+/* the HUD reticle replaces the system cursor on mouse/trackpad devices only */
+html.hud-cursor body,
+html.hud-cursor a,
+html.hud-cursor button { cursor: none; }
 
-::-webkit-scrollbar { width: 3px; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+::selection { background: var(--violet); color: #fff; }
+
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(var(--v), 0.25); }
+::-webkit-scrollbar-thumb { background: rgba(var(--v), 0.28); border-radius: 3px; }
+
+/* reusable frosted-glass surface */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--line);
+  box-shadow: var(--glass-hi), var(--shadow);
+}
+
+/* scroll reveal (see lib/motion.js `reveal`) */
+.rv {
+  opacity: 0;
+  transform: translateY(var(--rv-y, 28px));
+  transition:
+    opacity 0.9s var(--ease) var(--rv-delay, 0ms),
+    transform 1s var(--ease) var(--rv-delay, 0ms);
+}
+.rv.rv-in { opacity: 1; transform: none; }
+
+/* Readers that honour reduced motion (and many text/screenshot tools) caught some
+   rows mid-fade, so they looked missing. Show everything at once for them. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
