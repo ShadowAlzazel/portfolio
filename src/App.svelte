@@ -7,6 +7,7 @@
   import HudFrame from './lib/HudFrame.svelte';
   import NatoSymbol from './lib/NatoSymbol.svelte';
   import ProjectCard from './lib/ProjectCard.svelte';
+  import Tacan from './lib/Tacan.svelte';
   import { reveal, scramble, hash } from './lib/motion.js';
   import { statGroups, experience, projects, education } from './info.js';
 
@@ -195,19 +196,8 @@
   <div class="side-divider"></div>
 
   <div class="stat-panel">
-    <div class="panel-title">// STAT_BLOCK</div>
-    {#each statGroups as group}
-      <div class="stat-group">
-        <div class="stat-group-label">{group.label}</div>
-        {#each group.stats as stat}
-          <div class="stat-row">
-            <div class="stat-name" title={stat.name}>{stat.name}</div>
-            <div class="stat-bar-wrap"><div class="stat-bar" style="--pct:{heroIn ? stat.val : 0}%"></div></div>
-            <div class="stat-val">{stat.val}</div>
-          </div>
-        {/each}
-      </div>
-    {/each}
+    <div class="panel-title">// TACAN · STAT_BLOCK</div>
+    <Tacan groups={statGroups} heading={progress * 360} />
   </div>
 
   <div class="side-footer">REC · TELEMETRY · ON</div>
@@ -597,7 +587,7 @@
     color: var(--deep-pink-70);
     margin: 0 20px 8px;
   }
-  .stat-panel .panel-title { margin: 0 0 4px; }
+  .stat-panel .panel-title { margin: 0 0 10px; }
 
   .side-nav {
     position: relative;
@@ -607,8 +597,8 @@
   .side-indicator {
     position: absolute;
     left: 14px; right: 14px; top: 0;
-    height: 38px;
-    transform: translateY(calc(var(--idx) * 38px));
+    height: 34px;
+    transform: translateY(calc(var(--idx) * 34px));
     background: linear-gradient(90deg, rgba(var(--v), 0.14), rgba(var(--v), 0.03));
     border-left: 2px solid var(--violet);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
@@ -616,7 +606,7 @@
   }
   .side-link {
     position: relative;
-    height: 38px;
+    height: 34px;
     display: flex; align-items: center; gap: 12px;
     padding: 0 14px;
     background: none; border: none;
@@ -631,33 +621,9 @@
   .side-label { flex: 1; }
   .side-num { font-size: 9px; color: var(--fuchsia-40); }
 
-  .side-divider { height: 1px; background: var(--line); margin: 16px 20px; }
+  .side-divider { height: 1px; background: var(--line); margin: 14px 20px; }
 
-  .stat-panel {
-    flex: 1;
-    padding: 0 20px;
-    display: flex; flex-direction: column; gap: 16px;
-  }
-  .stat-group { display: flex; flex-direction: column; gap: 6px; }
-  .stat-group-label {
-    font-size: 9px; letter-spacing: 0.2em;
-    color: var(--ink-3);
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--line);
-  }
-  .stat-row { display: grid; grid-template-columns: 80px 1fr 22px; align-items: center; gap: 8px; }
-  .stat-name {
-    font-size: 10px; color: var(--ink-2);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .stat-bar-wrap { height: 4px; background: rgba(var(--v), 0.1); position: relative; overflow: hidden; border-radius: 2px; }
-  .stat-bar {
-    position: absolute; inset: 0 auto 0 0;
-    width: var(--pct);
-    background: linear-gradient(90deg, rgba(var(--v), 0.85), rgba(var(--f), 0.75));
-    transition: width 1.4s var(--ease) 0.4s;
-  }
-  .stat-val { font-size: 9px; color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums; }
+  .stat-panel { flex: 1; padding: 0 20px; }
   .side-footer { padding-top: 18px; font-size: 8px; letter-spacing: 0.2em; color: var(--ink-3); opacity: 0.6; text-align: center; }
 
   .scrim {
