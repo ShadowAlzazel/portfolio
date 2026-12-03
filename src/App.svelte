@@ -221,7 +221,7 @@
         <button class="btn-primary" onclick={() => go('projects')}>
           <span>VIEW PROJECTS</span><span class="btn-arr" aria-hidden="true">↓</span>
         </button>
-        <a class="btn-ghost" href="mailto:{email}">CONTACT</a>
+        <a class="btn-ghost" href="#contact" onclick={(e) => { e.preventDefault(); go('contact'); }}>CONTACT</a>
         <a class="btn-ghost" href={resume} target="_blank" rel="noopener">RESUME</a>
         <a class="btn-ghost" href={github} target="_blank" rel="noopener">GITHUB</a>
       </div>

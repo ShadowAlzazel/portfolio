@@ -184,7 +184,7 @@ export const experience = [
     ],
   },
   {
-    role:    'Student',
+    role:    'Student Leader',
     company: 'UNIVERSITY OF CALIFORNIA IRVINE',
     period:  'Jun. 2023 — Aug. 2023',
     points:  [
