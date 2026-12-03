@@ -8,7 +8,8 @@
 // Optional card fields:
 //   preview  — image in /public/previews. Tall full-page screenshots pan like a live feed on hover.
 //              Without one, the card draws a generated tactical map plate instead.
-//   live     — true when `link` is a running site (shows the pulsing LIVE tag and the LIVE filter).
+//   live     — true when the project is running somewhere (shows the pulsing LIVE tag and the LIVE filter).
+//   site     — domain shown on the preview's FEED label when `link` points somewhere else (e.g. GitHub).
 //   featured — large card in the top row.
 //   unit     — NATO (APP-6 style) unit symbol drawn on the card:
 //              infantry · armor · mech · recon · signal · artillery · engineer · medical
@@ -77,12 +78,14 @@ export const projects = [
   },
   {
     name: 'Invictus: Astrum',
+    preview: '/previews/invictus-astrum.webp',
+    live: true,
     unit: 'mech',
     echelon: 'XX',
     cats: ['games'],
     tags: ['Python', 'FastAPI', 'Numba', 'Svelte', 'Three.js'],
     desc: 'A physics-driven RTS with military tactical systems, played on a true-scale star-system simulation. Multiplayer lobbies, fog of war enforced by the server, fleets with NATO-style order-of-battle charts, and orbital station keeping.',
-    link: 'https://github.com/ShadowAlzazel/invictus-astrum',
+    link: 'https://invictus-astrum.online',
   },
   {
     name: 'Himiko',
@@ -96,6 +99,9 @@ export const projects = [
   },
   {
     name: 'My Portfolio',
+    preview: '/previews/portfolio.webp',
+    live: true,
+    site: 'shadowalzazel.dev',
     unit: 'intel',
     echelon: 'I',
     cats: ['web'],

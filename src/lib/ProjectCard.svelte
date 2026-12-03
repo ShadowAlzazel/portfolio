@@ -47,7 +47,7 @@
   <div class="view">
     {#if proj.preview}
       <img src={proj.preview} alt="Screenshot of {proj.name}" loading="lazy" decoding="async" />
-      <span class="feed">FEED // {url.hostname.replace(/^www\./, '').toUpperCase()}</span>
+      <span class="feed">FEED // {(proj.site ?? url.hostname.replace(/^www\./, '')).toUpperCase()}</span>
     {:else}
       <IntelPlate name={proj.name} unit={proj.unit} echelon={proj.echelon} hq={proj.hq} caption={repo.toUpperCase()} />
     {/if}
