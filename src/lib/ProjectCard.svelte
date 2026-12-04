@@ -3,7 +3,7 @@
   import IntelPlate from './IntelPlate.svelte';
   import { tilt, gridRef } from './motion.js';
 
-  let { proj, index } = $props();
+  let { proj, index, showcased = false } = $props();
 
   const UNIT_LABEL = {
     infantry: 'INFANTRY', armor: 'ARMOR', mech: 'MECH INFANTRY', recon: 'RECON',
@@ -37,7 +37,7 @@
   <!-- classification strip -->
   <div class="strip">
     <span class="op">{op}</span>
-    <span class="cls">{proj.school ? 'COURSEWORK' : proj.featured ? 'FEATURED' : 'UNCLASSIFIED'}</span>
+    <span class="cls">{proj.school ? 'COURSEWORK' : showcased ? '◆ SHOWCASE' : proj.featured ? 'FEATURED' : 'UNCLASSIFIED'}</span>
     <span class="status" class:live={proj.live}>
       {#if proj.live}<i class="pulse"></i>LIVE{:else}◇ REPO{/if}
     </span>

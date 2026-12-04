@@ -7,9 +7,10 @@
   import HudFrame from './lib/HudFrame.svelte';
   import NatoSymbol from './lib/NatoSymbol.svelte';
   import ProjectCard from './lib/ProjectCard.svelte';
+  import ShowcaseCard from './lib/ShowcaseCard.svelte';
   import Tacan from './lib/Tacan.svelte';
   import { reveal, scramble, hash } from './lib/motion.js';
-  import { statGroups, experience, projects, education } from './info.js';
+  import { statGroups, experience, projects, education, showcase } from './info.js';
 
   // ── EDIT YOUR INFO HERE ───────────────────────────────────────
   const name       = 'ALFREDO PASTEN JR';
@@ -35,6 +36,7 @@
   // ── SIDEBAR NAV ───────────────────────────────────────────────
   const sections = [
     { id: 'hero',       label: 'INIT',       icon: '◈' },
+    { id: 'showcase',   label: 'SHOWCASE',   icon: '◆' },
     { id: 'projects',   label: 'PROJECTS',   icon: '◧' },
     { id: 'experience', label: 'EXPERIENCE', icon: '◩' },
     { id: 'education',  label: 'EDUCATION',  icon: '◬' },
@@ -65,6 +67,15 @@
   let filter = $state('all');
   const shown = $derived(projects.map((p, i) => ({ p, i })).filter(({ p }) => matches(p, filter)));
   const liveCount = counts.live;
+
+  // ── SHOWCASE (pinned title cards; edit the list in info.js) ───
+  const showcased = showcase
+    .map((n) => ({ p: projects.find((p) => p.name === n), i: projects.findIndex((p) => p.name === n) }))
+    .filter(({ p }, k) => {
+      if (!p) console.warn(`showcase: no project named "${showcase[k]}" in info.js`);
+      return !!p;
+    });
+  const showcaseNames = new Set(showcased.map(({ p }) => p.name));
 
   /** @type {HTMLButtonElement[]} */
   let filterBtns = $state([]);
@@ -218,7 +229,7 @@
       <p class="hero-title">{title}</p>
       <p class="hero-bio">{bio}<span class="caret" aria-hidden="true"></span></p>
       <div class="hero-actions">
-        <button class="btn-primary" onclick={() => go('projects')}>
+        <button class="btn-primary" onclick={() => go(showcased.length ? 'showcase' : 'projects')}>
           <span>VIEW PROJECTS</span><span class="btn-arr" aria-hidden="true">↓</span>
         </button>
         <a class="btn-ghost" href="#contact" onclick={(e) => { e.preventDefault(); go('contact'); }}>CONTACT</a>
@@ -295,15 +306,32 @@
       <span>AO  {base}</span>
     </div>
 
-    <button class="scroll-cue" onclick={() => go('projects')} aria-label="Scroll to projects">
+    <button class="scroll-cue" onclick={() => go(showcased.length ? 'showcase' : 'projects')} aria-label="Scroll down">
       <span>SCROLL</span><i></i>
     </button>
   </section>
 
+  <!-- SHOWCASE -->
+  {#if showcased.length}
+    <section id="showcase" class="section showcase">
+      <header class="sec-head" use:reveal>
+        <span class="sec-num">// 01</span>
+        <h2 use:scramble>SHOWCASE</h2>
+        <span class="sec-line"></span>
+        <span class="sec-meta">PRIORITY OPS · {showcased.length}</span>
+      </header>
+      <div class="showcase-list">
+        {#each showcased as { p, i }, k (p.name)}
+          <ShowcaseCard proj={p} index={i} rank={k + 1} total={showcased.length} flip={k % 2 === 1} {dtg} />
+        {/each}
+      </div>
+    </section>
+  {/if}
+
   <!-- PROJECTS -->
   <section id="projects" class="section">
     <header class="sec-head" use:reveal>
-      <span class="sec-num">// 01</span>
+      <span class="sec-num">// 02</span>
       <h2 use:scramble>PROJECTS</h2>
       <span class="sec-line"></span>
       <span class="sec-meta">{projects.length} OPS · {liveCount} LIVE</span>
@@ -329,7 +357,7 @@
     <ul class="projects-grid">
       {#each shown as { p, i }, n (p.name)}
         <li animate:flip={{ duration: 550, easing: (t) => 1 - Math.pow(1 - t, 4) }} out:fade={{ duration: 160 }} use:reveal={{ delay: (n % 3) * 90 }}>
-          <ProjectCard proj={p} index={i} />
+          <ProjectCard proj={p} index={i} showcased={showcaseNames.has(p.name)} />
         </li>
       {/each}
     </ul>
@@ -338,7 +366,7 @@
   <!-- EXPERIENCE -->
   <section id="experience" class="section">
     <header class="sec-head" use:reveal>
-      <span class="sec-num">// 02</span>
+      <span class="sec-num">// 03</span>
       <h2 use:scramble>EXPERIENCE</h2>
       <span class="sec-line"></span>
       <span class="sec-meta">SERVICE RECORD</span>
@@ -368,7 +396,7 @@
   <!-- EDUCATION -->
   <section id="education" class="section">
     <header class="sec-head" use:reveal>
-      <span class="sec-num">// 03</span>
+      <span class="sec-num">// 04</span>
       <h2 use:scramble>EDUCATION</h2>
       <span class="sec-line"></span>
       <span class="sec-meta">TRAINING LOG</span>
@@ -397,7 +425,7 @@
   <!-- SKILLS -->
   <section id="skills" class="section">
     <header class="sec-head" use:reveal>
-      <span class="sec-num">// 04</span>
+      <span class="sec-num">// 05</span>
       <h2 use:scramble>SKILLS</h2>
       <span class="sec-line"></span>
       <span class="sec-meta">LOADOUT</span>
@@ -432,7 +460,7 @@
   <section id="contact" class="section contact">
     <div class="contact-panel glass" use:reveal>
       <div class="contact-left">
-        <span class="sec-num">// 05 · OPEN CHANNEL</span>
+        <span class="sec-num">// 06 · OPEN CHANNEL</span>
         <h2 class="contact-heading">LET'S WORK<br /><em>TOGETHER</em></h2>
         <p class="contact-sub">Open to new opportunities, collaborations, and interesting problems.</p>
         <div class="contact-cta">
@@ -597,8 +625,8 @@
   .side-indicator {
     position: absolute;
     left: 14px; right: 14px; top: 0;
-    height: 34px;
-    transform: translateY(calc(var(--idx) * 34px));
+    height: 31px;
+    transform: translateY(calc(var(--idx) * 31px));
     background: linear-gradient(90deg, rgba(var(--v), 0.14), rgba(var(--v), 0.03));
     border-left: 2px solid var(--violet);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
@@ -606,7 +634,7 @@
   }
   .side-link {
     position: relative;
-    height: 34px;
+    height: 31px;
     display: flex; align-items: center; gap: 12px;
     padding: 0 14px;
     background: none; border: none;
@@ -621,7 +649,7 @@
   .side-label { flex: 1; }
   .side-num { font-size: 9px; color: var(--fuchsia-40); }
 
-  .side-divider { height: 1px; background: var(--line); margin: 14px 20px; }
+  .side-divider { height: 1px; background: var(--line); margin: 10px 20px; }
 
   .stat-panel { flex: 1; padding: 0 20px; }
   .side-footer { padding-top: 18px; font-size: 8px; letter-spacing: 0.2em; color: var(--ink-3); opacity: 0.6; text-align: center; }
@@ -886,6 +914,10 @@
     animation: cue 2s var(--ease-io) infinite;
   }
   @keyframes cue { to { top: 100%; } }
+
+  /* ── SHOWCASE ────────────────────────────────────────────────── */
+  .showcase { padding-bottom: 20px; }
+  .showcase-list { display: flex; flex-direction: column; gap: 40px; }
 
   /* ── PROJECTS ────────────────────────────────────────────────── */
   .filters {

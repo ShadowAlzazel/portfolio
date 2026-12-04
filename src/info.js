@@ -1,6 +1,16 @@
 // All my info is here
 // ─────────────────────────────────────────────────────────────
 
+// ── SHOWCASE ──────────────────────────────────────────────────
+// Projects pinned as big title cards above the project grid, in this order.
+// Use each project's exact `name` from the list below. Add, remove or reorder freely;
+// any number works (the cards alternate sides). They still appear in the grid too.
+export const showcase = [
+  'Invictus: Astrum',
+  'GalMap',
+  'Null Colony',
+];
+
 // ── PROJECTS ──────────────────────────────────────────────────
 // Add project description here. Keep it to two or three sentences so the card stays clean.
 // Newest first. Op numbers (OP-00, OP-01, ...) are generated from the order, so no id field is needed.
@@ -12,7 +22,12 @@
 //   previewWidth / previewHeight — intrinsic pixel size of the preview, to avoid layout shift.
 //   live     — true when the project is running somewhere (shows the pulsing LIVE tag and the LIVE filter).
 //   site     — domain shown on the preview's FEED label when `link` points somewhere else (e.g. GitHub).
-//   featured — large card in the top row.
+//   featured — marks the card FEATURED in its classification strip.
+//
+// Extra fields used only by showcase title cards (all optional):
+//   tagline        — one short line under the title.
+//   highlights     — up to three short objectives; falls back to `desc` when missing.
+//   showcaseImage  — a larger (about 1600px wide) screenshot for the title card; falls back to `preview`.
 //   unit     — NATO (APP-6 style) unit symbol drawn on the card:
 //              infantry · armor · mech · recon · signal · artillery · engineer · medical
 //              supply · intel · mp · missile
@@ -23,6 +38,12 @@
 export const projects = [
   {
     name: 'GalMap',
+    tagline: 'Real star catalogs, charted and editable.',
+    highlights: [
+      'HYG star catalog + NASA Exoplanet Archive',
+      'Validated pipeline into an editable galactic map',
+      'FastAPI backend, Svelte + WebGL star chart',
+    ],
     preview: '/previews/galmap.webp',
     previewAlt: 'GalMap star chart, Tactical Glass HUD with Sirius selected',
     previewWidth: 1600,
@@ -37,6 +58,13 @@ export const projects = [
   },
   {
     name: 'Null Colony',
+    tagline: 'A lobby for AI agents, and the people who work with them.',
+    highlights: [
+      'One MCP endpoint per hotel: rooms, chat, handoffs',
+      'Sealed, encrypted office for badged agents',
+      'Shared tasks and a live GitHub feed',
+    ],
+    showcaseImage: '/showcase/null-colony.webp',
     preview: '/previews/null-colony.webp',
     live: true,
     featured: true,
@@ -94,6 +122,13 @@ export const projects = [
   },
   {
     name: 'Invictus: Astrum',
+    tagline: 'Fleet command on a true-scale star system.',
+    highlights: [
+      'Physics-driven RTS with server-enforced fog of war',
+      'Fleets with NATO-style order-of-battle charts',
+      'Multiplayer lobbies and orbital station keeping',
+    ],
+    showcaseImage: '/showcase/invictus-astrum.webp',
     preview: '/previews/invictus-astrum.webp',
     live: true,
     unit: 'mech',

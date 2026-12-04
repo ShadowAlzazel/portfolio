@@ -192,6 +192,7 @@ Rules:
 | `src/lib/HudCursor.svelte` | reticle cursor with lock-on |
 | `src/lib/NatoSymbol.svelte` | APP-6 style unit symbol (SVG, coloured by `color` and `--sym-fill`) |
 | `src/lib/ProjectCard.svelte` | the project card |
+| `src/lib/ShowcaseCard.svelte` | the big showcase title card (pinned projects above the grid) |
 | `src/lib/IntelPlate.svelte` | generated map plate for cards without screenshots |
 | `src/lib/Tacan.svelte` | TACAN skill instrument in the sidebar |
 | `src/lib/motion.js` | `reveal`, `scramble`, `tilt`, seeded `hash` / `rng`, `gridRef` |
@@ -210,6 +211,33 @@ Rules:
 ├╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┤
 └ GRID 11S LS 4250 7174          NULLCOLONY.NET ↗┘  footer
 ```
+
+### Anatomy of a showcase title card
+
+Choose which projects get one in `showcase` at the top of `src/info.js` (exact project names, in
+order). Each card is a wide glass panel split into a screen and a briefing; every other card
+mirrors left/right, and the accent cycles violet → fuchsia → pink.
+
+```
+⌐                                                              ¬   outer brackets (accent)
+┌──────────────────────────────┬─────────────────────────────────┐  accent edge on top
+│ ⌜                 DTG CLOCK ⌝│ PRIORITY OP 01/03  GAMES  [●LIVE]│  strip
+│   screenshot (slow drift)    │ [▭] MECH INFANTRY · DIVISION     │  NATO ident
+│   + HUD overlay by unit:     │ Invictus: Astrum                 │  title (scramble)
+│     reticle / survey / signal│ Tagline in Rajdhani.             │
+│                              │ // OBJECTIVES  01 02 03          │  highlights
+│ ⌞ ● FEED // DOMAIN          ⌟│ [tags]  [ENGAGE ↗]  DOMAIN/GRID  │
+└──────────────────────────────┴───────────────────────────── 01 ┘  outlined numeral
+⌙                                                              ⌐
+```
+
+- **Overlay by unit type:** armour, infantry and fires get a target reticle (`TGT · TRACK`);
+  recon, intel and engineers get a star-chart survey grid with a sweeping beam; signal, medical
+  and logistics get a node network with pulsing rings. So the cards rhyme but are never twins.
+- **Entrance:** the screen wipes open from the outside edge (clip-path) and the briefing lines
+  stagger in after it.
+- **Data:** `tagline`, `highlights` (up to 3) and `showcaseImage` (about 1600px wide) are
+  optional; they fall back to `desc` and `preview`.
 
 ---
 
