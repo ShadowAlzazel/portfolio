@@ -2,7 +2,8 @@
   // NATO (APP-6 style) friendly-unit symbol: rectangular frame, branch icon inside,
   // echelon marker above, optional headquarters staff below-left.
   // Colors come from CSS: `color` for the strokes, `--sym-fill` for the frame fill.
-  let { unit = 'infantry', echelon = '', hq = false, label = '', class: cls = '', ...rest } = $props();
+  // `text` puts letters in the frame instead of the branch icon (e.g. initials).
+  let { unit = 'infantry', echelon = '', hq = false, label = '', text = '', class: cls = '', ...rest } = $props();
 
   // frame box (viewBox units)
   const X = 10, Y = 34, W = 150, H = 100;
@@ -27,6 +28,9 @@
 
   <!-- branch icon -->
   <g class="icon">
+    {#if text}
+      <text x={CX} y={CY + 13} text-anchor="middle" class="txt">{text}</text>
+    {:else}
     {#if unit === 'infantry' || unit === 'mech'}
       <path d="M{X} {Y} L{X + W} {Y + H} M{X + W} {Y} L{X} {Y + H}" />
     {/if}
@@ -51,6 +55,7 @@
       <text x={CX} y={CY + 13} text-anchor="middle" class="txt">MI</text>
     {:else if unit === 'mp'}
       <text x={CX} y={CY + 13} text-anchor="middle" class="txt">MP</text>
+    {/if}
     {/if}
   </g>
 

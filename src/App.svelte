@@ -185,7 +185,7 @@
 {/if}
 <aside class="sidebar" class:open={menuOpen}>
   <div class="brand">
-    <NatoSymbol unit="intel" echelon="●" hq class="brand-sym" label="Friendly intelligence unit symbol" />
+    <NatoSymbol unit="intel" text="APJ" echelon="XXXX" hq class="brand-sym" label="Friendly army headquarters symbol, APJ" />
     <div>
       <div class="brand-name">{username}</div>
       <div class="brand-sub">FRIENDLY · {base}</div>
@@ -274,7 +274,7 @@
           <span class="dos-cls">UNCLAS</span>
         </div>
         <div class="dos-id">
-          <NatoSymbol unit="intel" echelon="●" hq class="dos-sym" />
+          <NatoSymbol unit="intel" text="APJ" echelon="XXXX" hq class="dos-sym" />
           <div>
             <div class="dos-call">{username}</div>
             <div class="dos-sub">CALLSIGN · CS / ML-AI</div>
@@ -917,7 +917,7 @@
 
   /* ── SHOWCASE ────────────────────────────────────────────────── */
   .showcase { padding-bottom: 20px; }
-  .showcase-list { display: flex; flex-direction: column; gap: 40px; }
+  .showcase-list { display: flex; flex-direction: column; gap: 12px; }
 
   /* ── PROJECTS ────────────────────────────────────────────────── */
   .filters {

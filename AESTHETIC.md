@@ -193,6 +193,7 @@ Rules:
 | `src/lib/NatoSymbol.svelte` | APP-6 style unit symbol (SVG, coloured by `color` and `--sym-fill`) |
 | `src/lib/ProjectCard.svelte` | the project card |
 | `src/lib/ShowcaseCard.svelte` | the big showcase title card (pinned projects above the grid) |
+| `src/lib/Scope.svelte` | background MFD pages (A/G radar, RWR, TACAN) and their picture calls |
 | `src/lib/IntelPlate.svelte` | generated map plate for cards without screenshots |
 | `src/lib/Tacan.svelte` | TACAN skill instrument in the sidebar |
 | `src/lib/motion.js` | `reveal`, `scramble`, `tilt`, seeded `hash` / `rng`, `gridRef` |
@@ -238,6 +239,16 @@ mirrors left/right, and the accent cycles violet → fuchsia → pink.
   stagger in after it.
 - **Data:** `tagline`, `highlights` (up to 3) and `showcaseImage` (about 1600px wide) are
   optional; they fall back to `desc` and `preview`.
+- **The MFD behind it** (`src/lib/Scope.svelte`): each card sits on top of a fighter
+  multi-function display that rises above it on the outer side, so the top of the page shows
+  crisp and the rest reads through the glass. The page follows the overlay: reticle → A/G
+  radar (expanded map, ground returns, B-sweep, designated target), signal → RWR (threat
+  rings, emitter symbols, primary threat in a launch-flashing diamond), survey → TACAN HSI
+  (rose, course needle, bearing pointer). Set `scope: 'ag' | 'rwr' | 'tacan'` on a project to
+  override. Numbers are seeded from the project name.
+- **Picture call:** beside the MFD, a two-line radio log (`OVERLORD` gives the picture,
+  `SHADOW 1` answers) prints like a teletype and quotes the same bearings and ranges as the
+  scope. Hidden on phones.
 
 ---
 

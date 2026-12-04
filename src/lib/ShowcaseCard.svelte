@@ -2,8 +2,10 @@
   // Showcase "title card": a large briefing card for a pinned project.
   // Shares the project card's tactical-glass frame, but each one differs:
   // accent colour (by rank), image side (alternates), and an animated HUD
-  // overlay chosen from the project's NATO unit type.
+  // overlay chosen from the project's NATO unit type. Behind each card sits a
+  // fighter MFD page (A/G radar, RWR or TACAN) with a picture call beside it.
   import NatoSymbol from './NatoSymbol.svelte';
+  import Scope, { scopeData, SCOPE_TITLE } from './Scope.svelte';
   import { reveal, scramble, tilt, gridRef } from './motion.js';
 
   let { proj, index, rank, total, flip = false, dtg = '' } = $props();
@@ -21,13 +23,17 @@
   };
   const ECHELON_LABEL = {
     '●': 'SQUAD', '●●': 'SECTION', '●●●': 'PLATOON', I: 'COMPANY', II: 'BATTALION',
-    III: 'REGIMENT', X: 'BRIGADE', XX: 'DIVISION',
+    III: 'REGIMENT', X: 'BRIGADE', XX: 'DIVISION', XXX: 'CORPS', XXXX: 'ARMY',
   };
+  // background MFD page per overlay (a project can override with `scope`)
+  const SCOPE = { reticle: 'ag', survey: 'tacan', signal: 'rwr' };
   const CAT_LABEL = { ai: 'AI', math: 'MATH', games: 'GAMES', web: 'WEB' };
   const pad = (n) => String(n).padStart(2, '0');
 
   const accent = $derived(ACCENTS[(rank - 1) % ACCENTS.length]);
   const overlay = $derived(OVERLAY[proj.unit] ?? 'reticle');
+  const scope = $derived(SCOPE_TITLE[proj.scope] ? proj.scope : SCOPE[overlay]);
+  const sd = $derived(scopeData(scope, proj.name, rank));
   const url = $derived(new URL(proj.link));
   const isGithub = $derived(url.hostname === 'github.com');
   const domain = $derived((proj.site ?? url.hostname.replace(/^www\./, '')).toUpperCase());
@@ -41,7 +47,19 @@
   const LINKS = [[0, 1], [0, 2], [0, 3], [3, 4], [0, 5], [2, 4]];
 </script>
 
-<article class="sc" class:flip style="--acc: {accent}" use:reveal={{ y: 40 }}>
+<div class="slot" class:flip style="--acc: {accent}">
+  <!-- background: MFD page + picture call -->
+  <div class="scope-bg" aria-hidden="true" use:reveal={{ y: 24 }}>
+    <div class="scope-par"><Scope kind={scope} data={sd} /></div>
+  </div>
+  <div class="call" aria-hidden="true" use:reveal={{ y: 0, delay: 200 }}>
+    <span class="call-head">// {SCOPE_TITLE[scope]} · PICTURE CALL · {dtg}</span>
+    {#each sd.call as [who, msg], i}
+      <span class="call-line" style="--i: {i}"><b>{who}</b>{msg}</span>
+    {/each}
+  </div>
+
+<article class="sc" class:flip use:reveal={{ y: 40 }}>
   <!-- screen -->
   <a
     class="view"
@@ -178,10 +196,69 @@
 
   <span class="cb tl"></span><span class="cb tr"></span><span class="cb bl"></span><span class="cb br"></span>
 </article>
+</div>
 
 <style>
+  /* ── slot: card + the MFD behind it ──────────────────────────── */
+  .slot {
+    --scope: 400px;   /* MFD size */
+    --rise: 150px;    /* how much of it shows above the card */
+    --peek: 56px;     /* and beside it */
+    position: relative;
+    padding-top: var(--rise);
+  }
+  .slot .sc { margin-right: var(--peek); }
+  .slot.flip .sc { margin-right: 0; margin-left: var(--peek); }
+  .scope-bg {
+    position: absolute; top: 0; right: 0;
+    width: var(--scope); aspect-ratio: 1;
+    pointer-events: none;
+  }
+  .slot.flip .scope-bg { right: auto; left: 0; }
+  .scope-par { width: 100%; height: 100%; }
+  @supports (animation-timeline: view()) {
+    .scope-par { animation: par linear both; animation-timeline: view(); }
+    @keyframes par { from { transform: translateY(34px); } to { transform: translateY(-34px); } }
+  }
+
+  .call {
+    position: absolute;
+    bottom: calc(100% - var(--rise) + 16px);
+    right: calc(var(--scope) + 20px);
+    max-width: calc(100% - var(--scope) - 20px);
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+    padding-right: 12px;
+    border-right: 1px solid rgba(var(--acc), 0.5);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    line-height: 1.45;
+    color: var(--ink-2);
+    text-align: right;
+  }
+  .slot.flip .call {
+    right: auto; left: calc(var(--scope) + 20px);
+    align-items: flex-start; text-align: left;
+    padding: 0 0 0 12px;
+    border-right: 0; border-left: 1px solid rgba(var(--acc), 0.5);
+  }
+  .call-head { font-size: 9.5px; letter-spacing: 0.22em; color: var(--ink-3); }
+  .call-line b { color: rgb(var(--acc)); font-weight: 400; margin-right: 10px; letter-spacing: 0.18em; }
+  .call-line:last-child::after {
+    content: '▌';
+    margin-left: 4px;
+    color: rgb(var(--acc));
+    animation: caret 1.05s steps(1) infinite;
+  }
+  @keyframes caret { 50% { opacity: 0; } }
+  /* teletype: each line prints after the one before */
+  .call:global(.rv) .call-line { clip-path: inset(0 100% 0 0); }
+  .call:global(.rv-in) .call-line {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1s steps(30) calc(0.4s + var(--i) * 1.05s);
+  }
+
   .sc {
-    --acc: var(--v);
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -478,6 +555,7 @@
 
   /* ── responsive ──────────────────────────────────────────────── */
   @media (max-width: 1100px) {
+    .slot { --scope: 320px; --rise: 120px; --peek: 0px; }
     .sc, .sc.flip { grid-template-columns: 1fr; }
     .sc.flip .view { order: 0; }
     .view { min-height: 0; aspect-ratio: 16 / 10; }
@@ -485,7 +563,14 @@
     .num { font-size: 140px; }
   }
 
+  @media (max-width: 700px) {
+    .slot { --scope: 240px; --rise: 90px; }
+    .call { display: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .scope-par, .call-line::after { animation: none !important; }
+    .call:global(.rv) .call-line { clip-path: none !important; transition: none !important; }
     .view img, .hud .spin, .hud .lock, .hud .beam, .hud .ring, .scan, .rec, .pulse { animation: none !important; }
     .hud .ring { opacity: 0.3; }
     .sc:global(.rv) .view { clip-path: none !important; transition: none !important; }

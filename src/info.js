@@ -28,6 +28,8 @@ export const showcase = [
 //   tagline        — one short line under the title.
 //   highlights     — up to three short objectives; falls back to `desc` when missing.
 //   showcaseImage  — a larger (about 1600px wide) screenshot for the title card; falls back to `preview`.
+//   scope          — the MFD page behind the card: 'ag' (A/G radar), 'rwr' (radar warning) or
+//                    'tacan' (HSI). Defaults by unit type: combat units ag, recon tacan, signal rwr.
 //   unit     — NATO (APP-6 style) unit symbol drawn on the card:
 //              infantry · armor · mech · recon · signal · artillery · engineer · medical
 //              supply · intel · mp · missile
