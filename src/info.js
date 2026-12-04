@@ -8,6 +8,8 @@
 // Optional card fields:
 //   preview  — image in /public/previews. Tall full-page screenshots pan like a live feed on hover.
 //              Without one, the card draws a generated tactical map plate instead.
+//   previewAlt — custom alt text for the preview (defaults to “Screenshot of {name}”).
+//   previewWidth / previewHeight — intrinsic pixel size of the preview, to avoid layout shift.
 //   live     — true when the project is running somewhere (shows the pulsing LIVE tag and the LIVE filter).
 //   site     — domain shown on the preview's FEED label when `link` points somewhere else (e.g. GitHub).
 //   featured — large card in the top row.
@@ -19,6 +21,20 @@
 //   school   — true marks it as coursework.
 //   cats     — filter tabs it shows under: ai · math · games · web
 export const projects = [
+  {
+    name: 'GalMap',
+    preview: '/previews/galmap.webp',
+    previewAlt: 'GalMap star chart, Tactical Glass HUD with Sirius selected',
+    previewWidth: 1600,
+    previewHeight: 893,
+    live: true,
+    unit: 'recon',
+    echelon: 'II',
+    cats: ['web'],
+    tags: ['Python', 'FastAPI', 'Svelte', 'WebGL'],
+    desc: 'A pipeline that turns real star and exoplanet catalogs (HYG, NASA Exoplanet Archive) into a validated, editable galactic map, with a FastAPI backend, a Svelte and WebGL front end, and an in-app sign-in.',
+    link: 'https://arcvs-galmap.online',
+  },
   {
     name: 'Null Colony',
     preview: '/previews/null-colony.webp',

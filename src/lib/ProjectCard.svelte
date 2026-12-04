@@ -46,7 +46,15 @@
   <!-- preview -->
   <div class="view">
     {#if proj.preview}
-      <img src={proj.preview} alt="Screenshot of {proj.name}" loading="lazy" decoding="async" />
+      <img
+        src={proj.preview}
+        alt={proj.previewAlt ?? `Screenshot of ${proj.name}`}
+        width={proj.previewWidth}
+        height={proj.previewHeight}
+        sizes="(min-width: 1400px) 25vw, (min-width: 720px) 33vw, 100vw"
+        loading="lazy"
+        decoding="async"
+      />
       <span class="feed">FEED // {(proj.site ?? url.hostname.replace(/^www\./, '')).toUpperCase()}</span>
     {:else}
       <IntelPlate name={proj.name} unit={proj.unit} echelon={proj.echelon} hq={proj.hq} caption={repo.toUpperCase()} />
