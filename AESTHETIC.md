@@ -196,6 +196,7 @@ Rules:
 | `src/lib/Scope.svelte` | background MFD pages (A/G radar, RWR, TACAN) and their picture calls |
 | `src/lib/IntelPlate.svelte` | generated map plate for cards without screenshots |
 | `src/lib/Tacan.svelte` | TACAN skill instrument in the sidebar |
+| `src/lib/Transmissions.svelte` | the homepage writing section: large card, filters, dated list |
 | `src/lib/motion.js` | `reveal`, `scramble`, `tilt`, seeded `hash` / `rng`, `gridRef` |
 
 ### Anatomy of a project card
@@ -249,6 +250,16 @@ mirrors left/right, and the accent cycles violet → fuchsia → pink.
 - **Picture call:** beside the MFD, a two-line radio log (`OVERLORD` gives the picture,
   `SHADOW 1` answers) prints like a teletype and quotes the same bearings and ranges as the
   scope. Hidden on phones.
+
+### Transmissions (writing)
+
+Pieces live in `src/transmissions/*.md`, one file each; the header fields are described at the top
+of `src/lib/server/transmissions.js`. The newest piece (or the one marked `featured: true`) gets the
+large card on the homepage, with its own scope behind it.
+
+The reading page (`src/routes/transmissions/[slug]`) is deliberately quiet: HUD frame and header
+only, no aurora, no reticle cursor. Long text is set in **Literata** (`--book`), which is used
+nowhere else except the excerpt on the large card. Poems keep every line break and indent as typed.
 
 ---
 
