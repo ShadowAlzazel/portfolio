@@ -25,7 +25,7 @@
 <svelte:head>
   <title>{piece.title} · ShadowAlzazel</title>
   <meta name="description" content={piece.summary} />
-  <meta name="author" content="ShadowAlzazel" />
+  <meta name="author" content={piece.author} />
   <link rel="canonical" href={url} />
   <meta property="og:type" content="article" />
   <meta property="og:title" content={piece.title} />
@@ -50,7 +50,7 @@
       <h1>{piece.title}</h1>
       <p class="meta">
         <time datetime={piece.date}>{longDate(piece.date)}</time>
-        <span>ShadowAlzazel</span>
+        <span>{piece.author}</span>
         {#if piece.kind !== 'poetry'}<span>{piece.minutes} min read</span>{/if}
       </p>
     </header>
@@ -111,7 +111,7 @@
   .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; color: var(--ink-2); }
 
   /* ── prose ───────────────────────────────────────────────────── */
-  .prose, .verse { font-family: var(--book); color: var(--ink); font-size: 19px; line-height: 1.72; }
+  .prose, .verse { overflow-wrap: anywhere; font-family: var(--book); color: var(--ink); font-size: 19px; line-height: 1.72; }
   .prose :global(> * + *) { margin-top: 1.15em; }
   .prose :global(h2) {
     font-family: var(--display); font-weight: 700;
@@ -148,6 +148,23 @@
   .prose :global(tr + tr td), .prose :global(tbody tr:first-child td) { border-top: 1px solid var(--line); }
   .prose :global(td:first-child) { white-space: nowrap; color: var(--ink-2); }
 
+  /* verse, margin notes and sign-offs inside a prose piece */
+  .prose :global(.lines) { margin: 1.5em 0; padding-left: 1.6em; }
+  .prose :global(.lines span) { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+  .prose :global(.lines p + p) { margin-top: 1.2em; }
+  .prose :global(.notes) {
+    margin: 2em 0;
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    background: rgba(var(--v), 0.04);
+    font-size: 16px; line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .prose :global(.notes p + p) { margin-top: 0.7em; }
+  .prose :global(.mid) { text-align: center; }
+  .prose :global(.sign) { text-align: right; font-style: italic; }
+  .prose :global(sup) { font-size: 0.68em; line-height: 0; color: var(--fuchsia-text); }
+
   /* ── verse: exactly as typed ─────────────────────────────────── */
   .poem { max-width: 560px; }
   .verse { white-space: pre-wrap; tab-size: 4; font-size: 20px; line-height: 1.8; }
@@ -165,6 +182,7 @@
     .back { margin-right: auto; }
     main { padding: calc(var(--nav-h) + 48px) 22px 64px; }
     .prose { font-size: 18px; }
+    .prose :global(.lines) { padding-left: 0; }
     .verse { font-size: 18px; }
     .prose :global(h2) { font-size: 28px; }
     .prose :global(td:first-child) { white-space: normal; }
