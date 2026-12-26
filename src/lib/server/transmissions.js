@@ -15,7 +15,9 @@
 //   featured:  (optional) true pins it to the big card; otherwise the newest piece gets it
 //   ---
 //
-// Research, essays and fiction are Markdown. Poetry is kept exactly as typed:
+// Research, essays and fiction are Markdown. Mixed pieces can wrap parts in
+// <div class="lines"> (verse; end each line with a backslash), <div class="notes">
+// (margin notes), <p class="sign"> and <p class="mid">. Poetry is kept exactly as typed:
 // every line break, blank line and indent is preserved.
 import { Marked } from 'marked';
 
@@ -38,7 +40,11 @@ const marked = new Marked({
   },
   hooks: {
     // wide tables scroll inside their own box on phones
-    postprocess: (html) => html.replaceAll('<table>', '<div class="table"><table>').replaceAll('</table>', '</table></div>'),
+    // and each verse line becomes its own block, so only wrapped text is indented
+    postprocess: (html) => html
+      .replaceAll('<table>', '<div class="table"><table>').replaceAll('</table>', '</table></div>')
+      .replace(/<div class="lines">[\s\S]*?<\/div>/g, (verse) => verse.replace(/<p>([\s\S]*?)<\/p>/g, (_, p) =>
+        `<p>${p.split(/<br\s*\/?>\n?/).map((l) => `<span>${l}</span>`).join('\n')}</p>`)),
   },
 });
 
