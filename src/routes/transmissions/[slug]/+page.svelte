@@ -25,7 +25,7 @@
 <svelte:head>
   <title>{piece.title} · ShadowAlzazel</title>
   <meta name="description" content={piece.summary} />
-  <meta name="author" content="ShadowAlzazel" />
+  <meta name="author" content={piece.author} />
   <link rel="canonical" href={url} />
   <meta property="og:type" content="article" />
   <meta property="og:title" content={piece.title} />
@@ -50,7 +50,7 @@
       <h1>{piece.title}</h1>
       <p class="meta">
         <time datetime={piece.date}>{longDate(piece.date)}</time>
-        <span>ShadowAlzazel</span>
+        <span>{piece.author}</span>
         {#if piece.kind !== 'poetry'}<span>{piece.minutes} min read</span>{/if}
       </p>
     </header>

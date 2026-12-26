@@ -7,6 +7,7 @@
 //   title:     required
 //   kind:      research · essay · poetry · fiction
 //   date:      YYYY-MM-DD
+//   author:    (optional) byline; ShadowAlzazel when left out
 //   summary:   one sentence for the list, the card and link previews
 //   excerpt:   (optional) short quote shown on the big card's screen
 //   excerptBy: (optional) who said it
@@ -68,6 +69,7 @@ function parse(path, raw) {
     title: meta.title,
     kind: meta.kind,
     date: meta.date,
+    author: meta.author ?? 'ShadowAlzazel',
     summary: meta.summary,
     excerpt: meta.excerpt ?? '',
     excerptBy: meta.excerptBy ?? '',
