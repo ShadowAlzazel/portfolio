@@ -1,6 +1,9 @@
 <script>
   // Decorative HUD overlay — corner brackets, ruler ticks, grid, telemetry text
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount } from 'svelte';
+
+  // `quiet` (reading pages) leaves out everything that would sit over the text
+  let { quiet = false } = $props();
 
   let canvas;
   let W = 0, H = 0;
@@ -34,10 +37,8 @@
     raf = requestAnimationFrame(drawFrame);
   }
 
-  function drawFrame() {
-    ctx.clearRect(0, 0, W, H);
-
-    // diagonal corner guides
+  // diagonal corner guides
+  function drawGuides() {
     ctx.strokeStyle = V + '0.055)';
     ctx.lineWidth = 0.5;
     const diagLen = Math.max(W, H) * 0.35;
@@ -47,6 +48,12 @@
       ctx.lineTo(cx + sx * (MARGIN + diagLen) * 0.707, cy + sy * (MARGIN + diagLen) * 0.707);
       ctx.stroke();
     });
+  }
+
+  function drawFrame() {
+    ctx.clearRect(0, 0, W, H);
+
+    if (!quiet) drawGuides();
 
     // corner brackets
     ctx.strokeStyle = V + '0.38)';
@@ -117,9 +124,11 @@
     });
 
     // bottom center label
-    ctx.fillStyle = V + '0.22)';
-    ctx.textAlign = 'center';
-    ctx.fillText('REC  TELEMETRY  ON', W / 2, H - MARGIN - 8);
+    if (!quiet) {
+      ctx.fillStyle = V + '0.22)';
+      ctx.textAlign = 'center';
+      ctx.fillText('REC  TELEMETRY  ON', W / 2, H - MARGIN - 8);
+    }
 
     // right numeric column
     ctx.fillStyle = V + '0.14)';
@@ -130,21 +139,20 @@
     ctx.textAlign = 'left';
   }
 
-  let mo;
   onMount(() => {
     ctx = canvas.getContext('2d');
     readColors();
     resize();
     window.addEventListener('resize', resize);
-    mo = new MutationObserver(() => { readColors(); schedule(); });
+    const mo = new MutationObserver(() => { readColors(); schedule(); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     document.fonts?.ready.then(schedule);
-  });
 
-  onDestroy(() => {
-    cancelAnimationFrame(raf);
-    mo?.disconnect();
-    window.removeEventListener('resize', resize);
+    return () => {
+      cancelAnimationFrame(raf);
+      mo.disconnect();
+      window.removeEventListener('resize', resize);
+    };
   });
 </script>
 

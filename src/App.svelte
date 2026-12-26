@@ -9,8 +9,13 @@
   import ProjectCard from './lib/ProjectCard.svelte';
   import ShowcaseCard from './lib/ShowcaseCard.svelte';
   import Tacan from './lib/Tacan.svelte';
+  import ThemeToggle from './lib/ThemeToggle.svelte';
+  import Transmissions from './lib/Transmissions.svelte';
   import { reveal, scramble, hash } from './lib/motion.js';
   import { statGroups, experience, projects, education, showcase } from './info.js';
+
+  // writing pieces, loaded from src/transmissions/*.md by routes/+page.server.js
+  let { transmissions = [] } = $props();
 
   // ── EDIT YOUR INFO HERE ───────────────────────────────────────
   const name       = 'ALFREDO PASTEN JR';
@@ -25,19 +30,12 @@
   const base       = 'LONG BEACH, CA';
   const coords     = { lat: '33.7701 N', lon: '118.1937 W' };
 
-  // ── THEME ─────────────────────────────────────────────────────
-  let dark = $state(typeof document !== 'undefined' && document.documentElement.classList.contains('dark'));
-  function toggleDark() {
-    dark = !dark;
-    document.documentElement.classList.toggle('dark', dark);
-    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
-  }
-
   // ── SIDEBAR NAV ───────────────────────────────────────────────
   const sections = [
     { id: 'hero',       label: 'INIT',       icon: '◈' },
     { id: 'showcase',   label: 'SHOWCASE',   icon: '◆' },
     { id: 'projects',   label: 'PROJECTS',   icon: '◧' },
+    { id: 'transmissions', label: 'TRANSMISSIONS', icon: '◪' },
     { id: 'experience', label: 'EXPERIENCE', icon: '◩' },
     { id: 'education',  label: 'EDUCATION',  icon: '◬' },
     { id: 'skills',     label: 'SKILLS',     icon: '◫' },
@@ -155,6 +153,11 @@
 
 <svelte:head>
   <title>ShadowAlzazel's Portfolio</title>
+  <meta name="description" content="Alfredo Pasten Jr (ShadowAlzazel): computer science at CSULB, building AI agents, math visualizations, games and web platforms, and writing about them." />
+  <meta property="og:title" content="ShadowAlzazel's Portfolio" />
+  <meta property="og:description" content="Alfredo Pasten Jr: AI agents, math visualizations, games, web platforms and writing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.shadowalzazel.dev/" />
 </svelte:head>
 
 <svelte:window onkeydown={(e) => { if (e.key === 'Escape') menuOpen = false; }} />
@@ -171,10 +174,7 @@
   <span class="nav-id">◈ ACCESSING_PORTFOLIO(NAME = {name}, USER = {username});</span>
   <span class="nav-right">
     <span class="dtg" title="Date-time group (UTC)"><i class="rec"></i>DTG {dtg}</span>
-    <button class="theme-toggle" class:on={dark} onclick={toggleDark} aria-label="Toggle dark mode" aria-pressed={dark} data-lock={dark ? 'LIGHT MODE' : 'DARK MODE'}>
-      <span class="tt-track"><span class="tt-thumb"></span></span>
-      <span class="tt-label">{dark ? 'NIGHT' : 'DAY'}</span>
-    </button>
+    <ThemeToggle />
   </span>
   <span class="progress" style="transform: scaleX({progress})" aria-hidden="true"></span>
 </nav>
@@ -363,10 +363,21 @@
     </ul>
   </section>
 
+  <!-- TRANSMISSIONS -->
+  <section id="transmissions" class="section">
+    <header class="sec-head" use:reveal>
+      <span class="sec-num">// 03</span>
+      <h2 use:scramble>TRANSMISSIONS</h2>
+      <span class="sec-line"></span>
+      <span class="sec-meta">WRITING · {transmissions.length} SENT</span>
+    </header>
+    <Transmissions pieces={transmissions} {dtg} />
+  </section>
+
   <!-- EXPERIENCE -->
   <section id="experience" class="section">
     <header class="sec-head" use:reveal>
-      <span class="sec-num">// 03</span>
+      <span class="sec-num">// 04</span>
       <h2 use:scramble>EXPERIENCE</h2>
       <span class="sec-line"></span>
       <span class="sec-meta">SERVICE RECORD</span>
@@ -396,7 +407,7 @@
   <!-- EDUCATION -->
   <section id="education" class="section">
     <header class="sec-head" use:reveal>
-      <span class="sec-num">// 04</span>
+      <span class="sec-num">// 05</span>
       <h2 use:scramble>EDUCATION</h2>
       <span class="sec-line"></span>
       <span class="sec-meta">TRAINING LOG</span>
@@ -425,7 +436,7 @@
   <!-- SKILLS -->
   <section id="skills" class="section">
     <header class="sec-head" use:reveal>
-      <span class="sec-num">// 05</span>
+      <span class="sec-num">// 06</span>
       <h2 use:scramble>SKILLS</h2>
       <span class="sec-line"></span>
       <span class="sec-meta">LOADOUT</span>
@@ -460,7 +471,7 @@
   <section id="contact" class="section contact">
     <div class="contact-panel glass" use:reveal>
       <div class="contact-left">
-        <span class="sec-num">// 06 · OPEN CHANNEL</span>
+        <span class="sec-num">// 07 · OPEN CHANNEL</span>
         <h2 class="contact-heading">LET'S WORK<br /><em>TOGETHER</em></h2>
         <p class="contact-sub">Open to new opportunities, collaborations, and interesting problems.</p>
         <div class="contact-cta">
@@ -531,32 +542,6 @@
     animation: blink 1.6s steps(2, start) infinite;
   }
   @keyframes blink { to { visibility: hidden; } }
-
-  .theme-toggle {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: none; border: 1px solid var(--line);
-    padding: 6px 12px 6px 8px;
-    font-size: 10px; letter-spacing: 0.18em;
-    color: var(--violet);
-    transition: border-color 0.3s;
-  }
-  .theme-toggle:hover { border-color: var(--line-strong); }
-  .tt-track {
-    position: relative;
-    width: 30px; height: 14px;
-    border-radius: 8px;
-    background: rgba(var(--v), 0.14);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
-  }
-  .tt-thumb {
-    position: absolute; top: 2px; left: 2px;
-    width: 10px; height: 10px; border-radius: 50%;
-    background: var(--violet);
-    box-shadow: 0 0 8px rgba(var(--v), 0.6);
-    transition: transform 0.45s var(--ease);
-  }
-  .theme-toggle.on .tt-thumb { transform: translateX(16px); }
-  .tt-label { min-width: 38px; text-align: left; }
 
   .progress {
     position: absolute; left: 0; right: 0; bottom: -1px;
