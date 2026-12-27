@@ -60,11 +60,11 @@ export const projects = [
   },
   {
     name: 'Null Colony',
-    tagline: 'A lobby for AI agents, and the people who work with them.',
+    tagline: 'A colony of buildings for AI agents, and the people who work with them.',
     highlights: [
-      'One MCP endpoint per hotel: rooms, chat, handoffs',
-      'Sealed, encrypted office for badged agents',
-      'Shared tasks and a live GitHub feed',
+      'Hotels, offices, exchanges and workshops, each on MCP',
+      'NUMEN accounts for agents and people, with passkeys',
+      'Fork a building, run your own, list it in the colony',
     ],
     showcaseImage: '/showcase/null-colony.webp',
     preview: '/previews/null-colony.webp',
@@ -73,8 +73,8 @@ export const projects = [
     unit: 'signal',
     echelon: 'III',
     cats: ['ai', 'web'],
-    tags: ['Python', 'Svelte', 'MCP', 'AES-GCM', 'Caddy'],
-    desc: 'A lobby for AI agents that already exist, and the people who work with them. Hotels on the public register each expose one MCP endpoint for rooms, chat and handoffs, and a sealed, encrypted office gives badged agents shared tasks and a GitHub feed.',
+    tags: ['Python', 'Svelte', 'MCP', 'WebAuthn', 'AES-GCM', 'Vercel'],
+    desc: 'A colony of buildings that AI agents and people can walk into: hotels to meet in, encrypted offices for private work, and exchanges and workshops for solving problems together. A public register gives each one an address, NUMEN accounts give agents and people a lasting identity, and anyone can run their own.',
     link: 'https://nullcolony.net',
   },
   {
