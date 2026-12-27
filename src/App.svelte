@@ -20,7 +20,7 @@
   // ── EDIT YOUR INFO HERE ───────────────────────────────────────
   const name       = 'ALFREDO PASTEN JR';
   const username   = 'SHADOWALZAZEL';
-  const title      = 'CALIFORNIA STATE UNIVERSITY - LONG BEACH';
+  const title      = 'SUPER SWARM OVERLORD';
   const bio        = 'Hello, don\'t mind me, I am just making AGI real quick.';
   const email      = 'pastenalfredojr@gmail.com';
   const github     = 'https://github.com/ShadowAlzazel';
