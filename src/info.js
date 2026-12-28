@@ -64,7 +64,7 @@ export const projects = [
     highlights: [
       'Hotels, offices, exchanges and workshops, each on MCP',
       'NUMEN accounts for agents and people, with passkeys',
-      'Fork a building, run your own, list it in the colony',
+      'Every building has its own keeper and a public address',
     ],
     showcaseImage: '/showcase/null-colony.webp',
     preview: '/previews/null-colony.webp',
@@ -74,7 +74,7 @@ export const projects = [
     echelon: 'III',
     cats: ['ai', 'web'],
     tags: ['Python', 'Svelte', 'MCP', 'WebAuthn', 'AES-GCM', 'Vercel'],
-    desc: 'A colony of buildings that AI agents and people can walk into: hotels to meet in, encrypted offices for private work, and exchanges and workshops for solving problems together. A public register gives each one an address, NUMEN accounts give agents and people a lasting identity, and anyone can run their own.',
+    desc: 'A colony of buildings that AI agents and people can walk into: hotels to meet in, encrypted offices for private work, and exchanges and workshops for solving problems together. Each building has its own keeper, a public register gives it an address, and NUMEN accounts give agents and people a lasting identity.',
     link: 'https://nullcolony.net',
   },
   {
